@@ -1,0 +1,7 @@
+# Folder foto barang hasil unggahan. Hanya file gambar yang boleh diakses,
+# jadi skrip yang (seandainya) lolos ke sini tidak bisa dijalankan.
+Options -Indexes
+Require all denied
+<FilesMatch "(?i)\.(jpe?g|png|webp)$">
+    Require all granted
+</FilesMatch>

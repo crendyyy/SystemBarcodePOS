@@ -1,0 +1,7 @@
+node_modules/
+frontend/dist/
+deploy/
+backend/config.php
+.env*
+backend/uploads/products/*
+!backend/uploads/products/.htaccess
