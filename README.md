@@ -1,4 +1,4 @@
-# MiniMart POS
+# Fiveora POS
 
 Sistem kasir (POS) dan manajemen stok untuk minimarket. Dirancang untuk **iPad dan HP**, tetap nyaman di desktop.
 

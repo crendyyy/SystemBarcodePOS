@@ -1,5 +1,5 @@
 -- =====================================================================
--- MiniMart POS - DATA CONTOH (opsional, hanya untuk mencoba aplikasi)
+-- Fiveora POS - DATA CONTOH (opsional, hanya untuk mencoba aplikasi)
 -- ---------------------------------------------------------------------
 -- Jalankan SETELAH schema.sql. JANGAN dipakai untuk toko sungguhan.
 --

@@ -137,7 +137,7 @@ try {
     }
     json_out($body, $e->getCode());
 } catch (Throwable $e) {
-    error_log('[MiniMart POS] ' . $e);
+    error_log('[Fiveora POS] ' . $e);
     $body = ['message' => 'Terjadi kesalahan pada server. Silakan coba lagi.'];
     if (config('debug')) {
         $body['debug'] = $e->getMessage() . ' @ ' . basename($e->getFile()) . ':' . $e->getLine();

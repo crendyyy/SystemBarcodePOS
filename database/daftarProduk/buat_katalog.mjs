@@ -62,7 +62,7 @@ const rows = [...catalog].sort(([a], [b]) => a.localeCompare(b))
 stat.dipakai = rows.length
 
 let sql = `-- =====================================================================
--- MiniMart POS - Katalog nama barang berdasarkan barcode
+-- Fiveora POS - Katalog nama barang berdasarkan barcode
 -- ---------------------------------------------------------------------
 -- Dipakai untuk mengisi nama otomatis saat Tambah Barang (bersama untuk
 -- semua toko, bukan data stok). ${rows.length} barcode.

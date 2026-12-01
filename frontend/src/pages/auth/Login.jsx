@@ -40,8 +40,8 @@ export default function Login() {
       <div className="flex flex-1 flex-col justify-center px-6 py-10 pt-safe sm:px-10">
         <div className="mx-auto w-full max-w-sm">
           <div className="mb-10 text-center">
-            <img src="/icon.svg" alt="" className="mx-auto mb-4 size-16 rounded-2xl shadow-md" />
-            <h1 className="text-3xl font-bold text-slate-900">MiniMart</h1>
+            <img src="/logo.png" alt="" className="mx-auto mb-4 h-16 w-auto" />
+            <h1 className="text-3xl font-bold text-slate-900">Fiveora</h1>
             <p className="mt-1 text-sm text-slate-500">Kelola toko dengan mudah dari genggaman</p>
           </div>
 

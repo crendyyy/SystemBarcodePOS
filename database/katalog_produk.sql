@@ -1,5 +1,5 @@
 -- =====================================================================
--- MiniMart POS - Katalog nama barang berdasarkan barcode
+-- Fiveora POS - Katalog nama barang berdasarkan barcode
 -- ---------------------------------------------------------------------
 -- Dipakai untuk mengisi nama otomatis saat Tambah Barang (bersama untuk
 -- semua toko, bukan data stok). 23981 barcode.

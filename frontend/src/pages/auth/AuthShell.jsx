@@ -6,8 +6,8 @@ export default function AuthShell({ children }) {
     <div className="min-h-dvh bg-white lg:grid lg:grid-cols-2">
       <aside className="relative hidden overflow-hidden bg-primary-600 p-12 text-white lg:flex lg:flex-col lg:justify-between">
         <div className="flex items-center gap-3">
-          <img src="/icon.svg" alt="" className="size-11 rounded-xl ring-2 ring-white/30" />
-          <span className="text-xl font-bold">MiniMart</span>
+          <img src="/logo-white.png" alt="" className="h-10 w-auto" />
+          <span className="text-xl font-bold">Fiveora</span>
         </div>
         <div className="max-w-md">
           <h2 className="text-4xl leading-tight font-bold">Kasir, stok, dan laporan toko dalam satu aplikasi.</h2>

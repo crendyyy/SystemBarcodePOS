@@ -1,5 +1,5 @@
 -- =====================================================================
--- MiniMart POS - Skema Database (MySQL 5.7+ / MariaDB 10.3+)
+-- Fiveora POS - Skema Database (MySQL 5.7+ / MariaDB 10.3+)
 -- ---------------------------------------------------------------------
 -- Cara pakai:
 --   1. Buat database lewat panel hosting (misal: if0_xxx_pos).

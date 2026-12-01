@@ -44,10 +44,10 @@ function Sidebar() {
   return (
     <aside className="fixed inset-y-0 left-0 z-30 hidden w-24 flex-col border-r border-slate-200 bg-white md:flex lg:w-64 print:hidden">
       <div className="flex h-18 items-center gap-3 px-5 pt-safe lg:px-6">
-        <img src="/icon.svg" alt="" className="mx-auto size-10 lg:mx-0" />
+        <img src="/logo.png" alt="" className="mx-auto h-auto w-12 shrink-0 lg:mx-0" />
         <div className="hidden min-w-0 lg:block">
-          <p className="truncate font-bold text-slate-900">{store?.name || 'MiniMart'}</p>
-          <p className="truncate text-xs text-slate-500">MiniMart POS</p>
+          <p className="truncate font-bold text-slate-900">{store?.name || 'Fiveora'}</p>
+          <p className="truncate text-xs text-slate-500">Fiveora POS</p>
         </div>
       </div>
       <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-4">
