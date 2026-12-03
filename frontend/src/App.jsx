@@ -8,6 +8,7 @@ import { PageLoader } from './components/ui/Feedback'
 const Login = lazy(() => import('./pages/auth/Login'))
 const Register = lazy(() => import('./pages/auth/Register'))
 const RegisterSuccess = lazy(() => import('./pages/auth/RegisterSuccess'))
+const VerifyEmail = lazy(() => import('./pages/auth/VerifyEmail'))
 const Dashboard = lazy(() => import('./pages/Dashboard'))
 const Products = lazy(() => import('./pages/products/Products'))
 const ProductForm = lazy(() => import('./pages/products/ProductForm'))
@@ -58,6 +59,7 @@ export default function App() {
 
         <Route element={<RequireAuth />}>
           <Route path="/daftar/berhasil" element={<RegisterSuccess />} />
+          <Route path="/verifikasi-email" element={<VerifyEmail />} />
 
           {/* Halaman utama: dengan bottom navigation di HP */}
           <Route element={<AppLayout />}>

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router'
 import { Pencil, Plus, Trash2 } from 'lucide-react'
 import { api } from '../../lib/api'
 import { useApi } from '../../lib/useApi'
@@ -76,11 +77,31 @@ function ProfileSection() {
       .catch((err) => toast.error(err.message))
   }
 
+  // Status verifikasi hanya relevan untuk email yang sudah tersimpan.
+  const savedEmail = user.email && form.values.email === user.email
+  const emailHint = !savedEmail ? null : user.email_verified ? (
+    <span className="font-medium text-emerald-700">Email sudah terverifikasi.</span>
+  ) : (
+    <>
+      Email belum diverifikasi.{' '}
+      <Link to="/verifikasi-email" className="font-semibold text-primary-700 hover:underline">
+        Verifikasi sekarang
+      </Link>
+    </>
+  )
+
   return (
     <Section title="Profil Saya" description={`Username: @${user.username} (tidak dapat diubah)`}>
       <form onSubmit={save} className="grid grid-cols-1 gap-4 md:grid-cols-2" noValidate>
         <Input className="md:col-span-2" label="Nama Lengkap" {...form.bind('full_name')} />
-        <Input label="Email" optional={!isOwner} type="email" autoCapitalize="none" {...form.bind('email')} />
+        <Input
+          label="Email"
+          optional={!isOwner}
+          type="email"
+          autoCapitalize="none"
+          hint={emailHint}
+          {...form.bind('email')}
+        />
         <Input label="Nomor HP" optional type="tel" {...form.bind('phone')} />
         <div className="md:col-span-2">
           <Button type="submit" loading={form.saving}>

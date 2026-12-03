@@ -62,7 +62,8 @@ export default function Register() {
     try {
       const session = await api('/auth/register', { method: 'POST', body: { owner, store } })
       applySession(session)
-      navigate('/daftar/berhasil', { replace: true })
+      // Lanjut verifikasi email (kode OTP dikirim saat halaman verifikasi dibuka).
+      navigate('/verifikasi-email?dari=daftar', { replace: true })
     } catch (err) {
       setErrors(err.errors || {})
       // Data pemilik ditolak (misal username baru saja dipakai orang lain) → kembali ke langkah 1.

@@ -13,6 +13,7 @@ date_default_timezone_set(config('timezone', 'Asia/Jakarta'));
 require __DIR__ . '/lib/db.php';
 require __DIR__ . '/lib/validator.php';
 require __DIR__ . '/lib/auth.php';
+require __DIR__ . '/lib/mailer.php';
 foreach (glob(__DIR__ . '/handlers/*.php') as $file) {
     require $file;
 }
@@ -41,6 +42,8 @@ $routes = [
     ['POST',   '/auth/logout',           'auth_logout'],
     ['PUT',    '/auth/profile',          'auth_update_profile'],
     ['PUT',    '/auth/password',         'auth_change_password'],
+    ['POST',   '/auth/email/otp',        'auth_email_otp_send'],
+    ['POST',   '/auth/email/verify',     'auth_email_otp_verify'],
 
     ['GET',    '/store',                 'store_show'],
     ['PUT',    '/store',                 'store_update'],

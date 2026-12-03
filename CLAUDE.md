@@ -17,7 +17,7 @@ Desain sumber: Figma `sgSJa9FC9WH6CdafmysjMP` (halaman *Wireframe* dan *User Flo
 - **Perubahan database = berikan file/query SQL**, jangan menjalankannya ke database pengguna. Jangan tambah `CREATE DATABASE`/`USE` (nama DB ditentukan hosting). Untuk perubahan pada DB yang sudah berjalan, buat file migrasi baru (misal `database/migrasi_002_xxx.sql`) dan perbarui juga `schema.sql`.
 - **Prioritas tampilan: HP dan iPad**, desktop tetap layak. Uji di lebar 390px (HP), 820px (iPad portrait), 1180px (iPad landscape).
 - **Frontend dan API satu domain** (API di `/api`). Base URL API di `frontend/src/lib/api.js` harus tetap default `'/api'`; jangan hardcode `http://localhost:...` (itu memecah build produksi dan memicu CORS). Untuk dev, ubah target proxy di `frontend/vite.config.js`.
-- **OTP: hanya via email, belum dikerjakan.** Kolom `users.email_verified_at` sudah disiapkan. Jangan tambah WA/SMS.
+- **OTP: hanya via email.** Jangan tambah WA/SMS. Email dikirim lewat SMTP buatan sendiri di `backend/lib/mailer.php` (tanpa PHPMailer/Composer); konfigurasi di `config.php` → `mail`.
 - Seluruh teks UI, pesan error API, dan komentar kode dalam **Bahasa Indonesia**.
 
 ## Perintah
@@ -73,6 +73,7 @@ Catatan lingkungan pengguna (Windows): XAMPP di `C:\xampp` (MariaDB 10.4). Port 
 - **Foto barang**: kolom `products.image` berisi nama file saja; file di `backend/uploads/products/` (diabaikan git & `npm run bundle`, folder dijaga `.htaccess` yang hanya mengizinkan jpg/png/webp). Endpoint `POST /products/{id}/image` (multipart, field `image`) dan `DELETE /products/{id}/image`, khusus pemilik; file lama dihapus saat diganti. Foto **diperkecil di browser** (`lib/image.js`, JPEG maks. 800px) agar server tidak butuh GD. `api()` mengirim `FormData` apa adanya. URL foto: `productImageUrl(image)`. Di Apache file dilayani langsung; untuk `php -S` dilayani blok di `index.php`. Tampilkan dengan `<ProductThumb image={p.image} />` (ikon kotak bila kosong/gagal dimuat).
 - Tambah Barang juga mengambil foto dari Open Food Facts (`image_front_url`, server gambarnya mengizinkan CORS) lalu mengunggahnya setelah barang disimpan. Foto otomatis ikut dikosongkan saat kode diganti. Scan/Enter selalu mencari ulang (blur tidak). Foto pilihan pengguna atau foto yang sudah tersimpan tidak pernah ditimpa: foto Open Food Facts ditawarkan lewat tombol "Pakai". Di Ubah Barang, barang tanpa foto langsung dicarikan fotonya saat form dibuka (nama tidak diubah, hanya saran bila di-scan). Bila unggah foto gagal, data barang tetap tersimpan (muncul toast).
 - Keranjang kasir disimpan di `localStorage` (`pos_cart`); token di `pos_token`.
+- **Verifikasi email (OTP)**: `handlers/otp.php` → `POST /auth/email/otp` (kirim; tanpa `force` tidak mengirim ulang bila kode aktif masih ada) dan `POST /auth/email/verify` (set `users.email_verified_at`). Kode 6 digit disimpan sebagai SHA-256 di `email_otps`, berlaku 10 menit, kirim ulang ≥60 detik, maks. 5/jam, 5 kali salah. Frontend: `pages/auth/VerifyEmail.jsx` (`/verifikasi-email`, `?dari=daftar` setelah pendaftaran); status & tautan verifikasi di Pengaturan → Profil. Mengganti email mengosongkan `email_verified_at`.
 
 ### Konvensi styling
 - Warna utama **biru** lewat token `primary-*` (alias `blue-*`) di `src/index.css`. Pakai `primary-*`, bukan `blue-*` langsung.

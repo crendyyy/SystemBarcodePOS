@@ -33,6 +33,7 @@ SystemPOS/
 
 **Database yang sudah berjalan** (dibuat dari `schema.sql` versi lama): cukup jalankan file migrasi yang belum pernah dijalankan, berurutan. Jangan jalankan ulang `schema.sql`, karena file itu menghapus semua tabel.
 - `migrasi_001_foto_barang.sql`: menambah kolom foto barang.
+- `migrasi_002_otp_email.sql`: menambah tabel kode OTP verifikasi email.
 
 > File SQL sengaja tidak berisi `CREATE DATABASE`, karena hosting gratisan biasanya sudah menentukan nama database (misal `if0_12345678_pos`).
 
@@ -79,6 +80,7 @@ Frontend dan API ditaruh di **domain yang sama**: frontend di root, API di `/api
    - `host`: MySQL Hostname dari panel (misal `sql123.infinityfree.com`)
    - `name`, `user`, `password`: dari menu MySQL Databases
    - `debug`: biarkan `false`
+   - `mail`: data SMTP untuk mengirim kode OTP email (lihat [Email OTP](#email-otp-smtp)).
 4. Jalankan `schema.sql` lewat phpMyAdmin hosting.
    Saat memperbarui aplikasi yang sudah berjalan, jalankan file `migrasi_*.sql` yang baru saja, dan **jangan hapus folder `htdocs/api/uploads/`** (berisi foto barang). Paket `deploy/` tidak membawa foto dari komputer Anda, jadi upload ulang tidak menimpa foto di server.
 5. **Aktifkan SSL/HTTPS gratis** di panel hosting. Tanpa HTTPS, kamera scan barcode tidak bisa dipakai.
@@ -92,6 +94,27 @@ Di iPad/HP, aplikasi bisa dipasang ke layar utama: Safari → Bagikan → *Tamba
 - Foto barang disimpan sebagai file di `api/uploads/products/`. Folder itu harus bisa ditulisi PHP (di InfinityFree sudah bisa secara bawaan). Foto diperkecil di browser (JPEG maks. 800px, sekitar 50–150 KB), jadi server tidak butuh ekstensi GD.
 - Proteksi anti-bot InfinityFree memakai cookie `__test`. Bila cookie itu belum ada atau kedaluwarsa (sering di Safari iPhone), API membalas halaman pengecekan, dan aplikasi otomatis memuat ulang halaman sekali untuk memperbaruinya. Bila tetap gagal, browser memblokir cookie: matikan "Blokir Semua Cookie" di pengaturan Safari.
 - Jangan memisahkan domain frontend dan API di InfinityFree: proteksi bot mereka memblokir request API lintas domain. Jika terpaksa memakai domain terpisah, isi `cors_origins` di `config.php`.
+
+### Email OTP (SMTP)
+Setelah mendaftar, pemilik toko diminta memasukkan 6 digit kode yang dikirim ke emailnya. Pemilik bisa memilih *Verifikasi nanti*, lalu memverifikasi kapan saja lewat **Akun → Pengaturan**. Email dikirim langsung lewat SMTP oleh `api/lib/mailer.php`, tanpa Composer/PHPMailer. Contoh dengan SumoPod Email SMTP:
+
+1. Di dashboard SumoPod → **Email SMTP → Custom Domain**, tambahkan domain Anda lalu pasang record DNS (SPF/DKIM) yang diberikan sampai statusnya terverifikasi.
+2. Ambil username & password SMTP di tab **Credentials**.
+3. Isi bagian `mail` di `config.php`:
+   ```php
+   'mail' => [
+       'host'       => 'smtp.sumopod.com',
+       'port'       => 465,
+       'encryption' => 'ssl',
+       'username'   => 'USERNAME_SMTP',
+       'password'   => 'PASSWORD_SMTP',
+       'from_email' => 'noreply@domainanda.com', // domain yang sudah diverifikasi
+       'from_name'  => 'Fiveora POS',
+   ],
+   ```
+4. Jalankan `migrasi_002_otp_email.sql` (database lama) atau `schema.sql` terbaru (database baru).
+
+Kode berlaku 10 menit, bisa dikirim ulang setelah 60 detik (maks. 5 kode per jam), dan dikunci setelah 5 kali salah. Bila SMTP belum diisi, halaman verifikasi menampilkan pesan bahwa pengiriman email belum diatur. Untuk melihat penyebab gagal kirim saat uji coba, set `debug` ke `true` sementara.
 
 ## Hak akses
 
@@ -129,5 +152,4 @@ Bagian yang dinilai janggal atau kurang lengkap dan sudah diperbaiki:
 
 ## Belum dikerjakan (rencana berikutnya)
 
-- **Verifikasi OTP via email.** Kolom `users.email_verified_at` sudah disiapkan.
 - Lupa password via email untuk pemilik.

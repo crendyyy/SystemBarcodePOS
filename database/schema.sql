@@ -16,6 +16,7 @@ DROP TABLE IF EXISTS sales;
 DROP TABLE IF EXISTS stock_movements;
 DROP TABLE IF EXISTS products;
 DROP TABLE IF EXISTS categories;
+DROP TABLE IF EXISTS email_otps;
 DROP TABLE IF EXISTS auth_tokens;
 DROP TABLE IF EXISTS users;
 DROP TABLE IF EXISTS stores;
@@ -41,7 +42,7 @@ CREATE TABLE stores (
 
 -- ---------------------------------------------------------------------
 -- Pengguna: pemilik (owner) dan kasir.
--- email_verified_at disiapkan untuk fitur OTP email nanti.
+-- email_verified_at diisi setelah kode OTP email diverifikasi.
 -- ---------------------------------------------------------------------
 CREATE TABLE users (
   id                  INT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -80,6 +81,24 @@ CREATE TABLE auth_tokens (
   UNIQUE KEY uq_auth_tokens_hash (token_hash),
   KEY idx_auth_tokens_user (user_id),
   CONSTRAINT fk_auth_tokens_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ---------------------------------------------------------------------
+-- Kode OTP email (verifikasi email). Yang disimpan hanya hash SHA-256.
+-- ---------------------------------------------------------------------
+CREATE TABLE email_otps (
+  id           INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  user_id      INT UNSIGNED NOT NULL,
+  purpose      VARCHAR(30)  NOT NULL,
+  email        VARCHAR(150) NOT NULL,
+  code_hash    CHAR(64)     NOT NULL,
+  attempts     TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  expires_at   DATETIME NOT NULL,
+  consumed_at  DATETIME NULL,
+  created_at   DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_email_otps_user (user_id, purpose, created_at),
+  CONSTRAINT fk_email_otps_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ---------------------------------------------------------------------
