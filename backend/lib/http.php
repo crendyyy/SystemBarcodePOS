@@ -3,11 +3,14 @@
 class HttpError extends Exception
 {
     public array $errors;
+    /** Kode alasan untuk dikenali frontend (dikirim sebagai `code`), misal 'email_belum_terverifikasi'. */
+    public ?string $reason;
 
-    public function __construct(int $status, string $message, array $errors = [])
+    public function __construct(int $status, string $message, array $errors = [], ?string $reason = null)
     {
         parent::__construct($message, $status);
         $this->errors = $errors;
+        $this->reason = $reason;
     }
 }
 

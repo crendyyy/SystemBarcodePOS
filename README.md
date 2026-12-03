@@ -96,7 +96,7 @@ Di iPad/HP, aplikasi bisa dipasang ke layar utama: Safari → Bagikan → *Tamba
 - Jangan memisahkan domain frontend dan API di InfinityFree: proteksi bot mereka memblokir request API lintas domain. Jika terpaksa memakai domain terpisah, isi `cors_origins` di `config.php`.
 
 ### Email OTP (SMTP)
-Setelah mendaftar, pemilik toko diminta memasukkan 6 digit kode yang dikirim ke emailnya. Pemilik bisa memilih *Verifikasi nanti*, lalu memverifikasi kapan saja lewat **Akun → Pengaturan**. Email dikirim langsung lewat SMTP oleh `api/lib/mailer.php`, tanpa Composer/PHPMailer. Contoh dengan SumoPod Email SMTP:
+Setelah mendaftar, pemilik toko **wajib** memasukkan 6 digit kode yang dikirim ke emailnya sebelum bisa memakai aplikasi (berlaku juga saat masuk dan setelah mengganti email). Di halaman verifikasi pemilik bisa membetulkan alamat email yang salah ketik atau keluar. Kasir tidak wajib verifikasi karena emailnya opsional. **Pastikan SMTP sudah berfungsi sebelum memperbarui aplikasi**: pemilik yang emailnya belum terverifikasi tidak bisa masuk ke aplikasi tanpa kode. Email dikirim langsung lewat SMTP oleh `api/lib/mailer.php`, tanpa Composer/PHPMailer. Contoh dengan SumoPod Email SMTP:
 
 1. Di dashboard SumoPod → **Email SMTP → Custom Domain**, tambahkan domain Anda lalu pasang record DNS (SPF/DKIM) yang diberikan sampai statusnya terverifikasi.
 2. Ambil username & password SMTP di tab **Credentials**.

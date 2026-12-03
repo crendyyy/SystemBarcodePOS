@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
-import { api, getToken, onUnauthorized, setToken } from '../lib/api'
+import { api, getToken, onEmailUnverified, onUnauthorized, setToken } from '../lib/api'
 
 const AuthContext = createContext(null)
 
@@ -27,6 +27,11 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     onUnauthorized(clearSession)
+    // Server menolak karena email belum diverifikasi: muat ulang data user agar
+    // guard route mengarahkan ke halaman verifikasi.
+    onEmailUnverified(() => {
+      api('/auth/me').then(applySession).catch(() => {})
+    })
     if (!getToken()) return
     api('/auth/me')
       .then(applySession)

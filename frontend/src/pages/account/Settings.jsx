@@ -71,8 +71,11 @@ function ProfileSection() {
     e.preventDefault()
     form
       .submit(async (values) => {
-        applySession(await api('/auth/profile', { method: 'PUT', body: values }))
-        toast.success('Profil diperbarui.')
+        const session = await api('/auth/profile', { method: 'PUT', body: values })
+        applySession(session)
+        // Pemilik yang mengganti email otomatis diarahkan ke halaman verifikasi (lihat App.jsx).
+        if (session.user.must_verify_email) toast.info('Email diganti. Masukkan kode verifikasi yang dikirim ke email baru.')
+        else toast.success('Profil diperbarui.')
       })
       .catch((err) => toast.error(err.message))
   }

@@ -2,10 +2,11 @@ const BASE_URL = (import.meta.env.VITE_API_URL || '/api').replace(/\/$/, '')
 const TOKEN_KEY = 'pos_token'
 
 export class ApiError extends Error {
-  constructor(message, status = 0, errors = {}) {
+  constructor(message, status = 0, errors = {}, code = null) {
     super(message)
     this.status = status
     this.errors = errors
+    this.code = code
   }
 }
 
@@ -15,9 +16,15 @@ export function productImageUrl(image) {
 }
 
 let unauthorizedHandler = null
+let unverifiedHandler = null
 
 export function onUnauthorized(handler) {
   unauthorizedHandler = handler
+}
+
+/** Dipanggil bila server menolak karena email pemilik belum diverifikasi (kode OTP). */
+export function onEmailUnverified(handler) {
+  unverifiedHandler = handler
 }
 
 export function getToken() {
@@ -134,7 +141,8 @@ export async function api(path, { method = 'GET', body, params, signal } = {}) {
 
   if (!response.ok) {
     if (response.status === 401 && token && unauthorizedHandler) unauthorizedHandler()
-    throw new ApiError(json?.message || 'Terjadi kesalahan.', response.status, json?.errors || {})
+    if (json?.code === 'email_belum_terverifikasi' && unverifiedHandler) unverifiedHandler()
+    throw new ApiError(json?.message || 'Terjadi kesalahan.', response.status, json?.errors || {}, json?.code || null)
   }
   return json.data
 }

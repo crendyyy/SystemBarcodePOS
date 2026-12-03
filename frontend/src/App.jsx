@@ -30,6 +30,14 @@ function RequireAuth() {
   const location = useLocation()
   if (loading) return <PageLoader />
   if (!user) return <Navigate to="/masuk" replace state={{ from: location.pathname }} />
+  return <Outlet />
+}
+
+/** Pemilik wajib memverifikasi email (kode OTP) sebelum memakai aplikasi. */
+function RequireVerified() {
+  const { user } = useAuth()
+  const location = useLocation()
+  if (user.must_verify_email) return <Navigate to="/verifikasi-email" replace state={{ from: location.pathname }} />
   return (
     <NotificationProvider>
       <Outlet />
@@ -58,34 +66,37 @@ export default function App() {
         </Route>
 
         <Route element={<RequireAuth />}>
-          <Route path="/daftar/berhasil" element={<RegisterSuccess />} />
           <Route path="/verifikasi-email" element={<VerifyEmail />} />
 
-          {/* Halaman utama: dengan bottom navigation di HP */}
-          <Route element={<AppLayout />}>
-            <Route index element={<Dashboard />} />
-            <Route path="/barang" element={<Products />} />
-            <Route path="/kasir" element={<Cashier />} />
-            <Route path="/riwayat" element={<History />} />
-            <Route path="/akun" element={<Account />} />
-          </Route>
+          <Route element={<RequireVerified />}>
+            <Route path="/daftar/berhasil" element={<RegisterSuccess />} />
 
-          {/* Sub-halaman: tanpa bottom navigation di HP */}
-          <Route element={<AppLayout showBottomNav={false} />}>
-            <Route path="/barang/:id" element={<ProductDetail />} />
-            <Route path="/barang-masuk" element={<StockIn />} />
-            <Route path="/struk/:id" element={<Receipt />} />
-            <Route path="/notifikasi" element={<Notifications />} />
-            <Route path="/akun/pengaturan" element={<Settings />} />
-            <Route path="/akun/bantuan" element={<Help />} />
+            {/* Halaman utama: dengan bottom navigation di HP */}
+            <Route element={<AppLayout />}>
+              <Route index element={<Dashboard />} />
+              <Route path="/barang" element={<Products />} />
+              <Route path="/kasir" element={<Cashier />} />
+              <Route path="/riwayat" element={<History />} />
+              <Route path="/akun" element={<Account />} />
+            </Route>
 
-            <Route element={<RequireOwner />}>
-              <Route path="/barang/tambah" element={<ProductForm />} />
-              <Route path="/barang/:id/ubah" element={<ProductForm />} />
-              <Route path="/akun/pengguna" element={<Users />} />
-              <Route path="/akun/pengguna/tambah" element={<UserForm />} />
-              <Route path="/akun/pengguna/:id" element={<UserDetail />} />
-              <Route path="/akun/pengguna/:id/ubah" element={<UserForm />} />
+            {/* Sub-halaman: tanpa bottom navigation di HP */}
+            <Route element={<AppLayout showBottomNav={false} />}>
+              <Route path="/barang/:id" element={<ProductDetail />} />
+              <Route path="/barang-masuk" element={<StockIn />} />
+              <Route path="/struk/:id" element={<Receipt />} />
+              <Route path="/notifikasi" element={<Notifications />} />
+              <Route path="/akun/pengaturan" element={<Settings />} />
+              <Route path="/akun/bantuan" element={<Help />} />
+
+              <Route element={<RequireOwner />}>
+                <Route path="/barang/tambah" element={<ProductForm />} />
+                <Route path="/barang/:id/ubah" element={<ProductForm />} />
+                <Route path="/akun/pengguna" element={<Users />} />
+                <Route path="/akun/pengguna/tambah" element={<UserForm />} />
+                <Route path="/akun/pengguna/:id" element={<UserDetail />} />
+                <Route path="/akun/pengguna/:id/ubah" element={<UserForm />} />
+              </Route>
             </Route>
           </Route>
         </Route>

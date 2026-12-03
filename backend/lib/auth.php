@@ -57,9 +57,21 @@ function auth_user(): array
     if (!$row['is_active']) {
         throw new HttpError(401, 'Akun Anda dinonaktifkan. Hubungi pemilik toko.');
     }
+    if (must_verify_email($row) && empty($GLOBALS['allow_unverified'])) {
+        throw new HttpError(403, 'Verifikasi email Anda terlebih dahulu dengan kode OTP.', [], 'email_belum_terverifikasi');
+    }
     db_run('UPDATE auth_tokens SET last_used_at = NOW() WHERE id = ?', [$row['token_id']]);
     $user = $row;
     return $user;
+}
+
+/**
+ * Pemilik toko wajib memverifikasi email (kode OTP) sebelum memakai aplikasi.
+ * Kasir tidak wajib karena emailnya opsional.
+ */
+function must_verify_email(array $user): bool
+{
+    return $user['role'] === 'owner' && $user['email_verified_at'] === null;
 }
 
 function require_owner(): array
@@ -88,6 +100,7 @@ function public_user(array $u): array
         'phone'          => $u['phone'],
         'is_active'      => (bool) $u['is_active'],
         'email_verified' => $u['email_verified_at'] !== null,
+        'must_verify_email' => must_verify_email($u),
         'last_login_at'  => $u['last_login_at'],
         'created_at'     => $u['created_at'],
     ];

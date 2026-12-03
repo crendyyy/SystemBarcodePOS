@@ -82,6 +82,13 @@ $routes = [
     ['PUT',    '/users/{id}',            'users_update'],
 ];
 
+// Endpoint yang tetap boleh dipakai pemilik yang emailnya belum diverifikasi.
+// Endpoint lain ditolak 403 sampai kode OTP dimasukkan (lihat auth_user()).
+$preVerifyHandlers = [
+    'auth_login', 'auth_register_check', 'auth_register', 'auth_me', 'auth_logout',
+    'auth_update_profile', 'auth_email_otp_send', 'auth_email_otp_verify',
+];
+
 $method = $_SERVER['REQUEST_METHOD'];
 // Beberapa hosting memblokir PUT/DELETE, jadi frontend mengirim POST + header ini.
 $override = strtoupper((string) request_header('X-HTTP-Method-Override'));
@@ -129,6 +136,7 @@ try {
         if ($routeMethod !== $method) {
             continue;
         }
+        $GLOBALS['allow_unverified'] = in_array($handler, $preVerifyHandlers, true);
         $params = array_map('intval', array_slice($m, 1));
         json_out(['data' => $handler(...$params)]);
     }
@@ -137,6 +145,9 @@ try {
     $body = ['message' => $e->getMessage()];
     if ($e->errors) {
         $body['errors'] = $e->errors;
+    }
+    if ($e->reason) {
+        $body['code'] = $e->reason;
     }
     json_out($body, $e->getCode());
 } catch (Throwable $e) {
