@@ -158,31 +158,45 @@ function otp_email_html(string $code, string $name): string
 {
     $n = htmlspecialchars($name, ENT_QUOTES, 'UTF-8');
     $ttl = OTP_TTL_MINUTES;
-    $digits = implode('', array_map(
-        fn ($d) => '<td style="width:44px;height:52px;border:1px solid #cbd5e1;border-radius:10px;text-align:center;font-size:26px;font-weight:700;color:#0f172a;font-family:Arial,sans-serif">' . $d . '</td><td style="width:6px"></td>',
-        str_split($code)
-    ));
+    $year = date('Y');
+    // Kode ditulis sebagai satu teks utuh (bukan sel per digit) agar mudah disalin
+    // dan dikenali otomatis oleh aplikasi email; jarak antardigit lewat letter-spacing.
+    // Teks pratinjau (preheader) tampil di daftar kotak masuk, tidak di isi email.
     return <<<HTML
 <!doctype html>
-<html lang="id"><body style="margin:0;background:#f8fafc;font-family:Arial,Helvetica,sans-serif;color:#0f172a">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f8fafc;padding:24px 12px">
-<tr><td align="center">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:440px;background:#ffffff;border:1px solid #e2e8f0;border-radius:16px">
-    <tr><td style="padding:28px 28px 0">
-      <div style="font-size:22px;font-weight:700;color:#2563eb">Fiveora</div>
-      <h1 style="margin:20px 0 6px;font-size:20px">Kode Verifikasi Email</h1>
-      <p style="margin:0;font-size:14px;line-height:21px;color:#64748b">Halo {$n}, masukkan kode berikut di aplikasi untuk memverifikasi email akun Anda.</p>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<title>Kode Verifikasi Fiveora</title>
+</head>
+<body style="margin:0;padding:0;background:#f1f5f9;font-family:Arial,Helvetica,sans-serif;color:#0f172a;-webkit-text-size-adjust:100%">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#f1f5f9">Kode verifikasi Anda {$code}, berlaku {$ttl} menit.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f1f5f9">
+<tr><td align="center" style="padding:24px 12px">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:440px">
+    <tr><td style="background:#ffffff;border:1px solid #e2e8f0;border-top:4px solid #2563eb;border-radius:16px;padding:28px 24px">
+      <div style="font-size:22px;line-height:28px;font-weight:700;color:#2563eb">Fiveora</div>
+      <h1 style="margin:20px 0 8px;font-size:20px;line-height:28px;font-weight:700;color:#0f172a">Kode Verifikasi Email</h1>
+      <p style="margin:0;font-size:15px;line-height:23px;color:#475569">Halo {$n}, masukkan kode berikut di aplikasi Fiveora POS untuk memverifikasi email akun Anda.</p>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:24px 0">
+        <tr><td align="center" style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:16px 8px">
+          <div style="font-family:'Courier New',Courier,monospace;font-size:34px;line-height:40px;font-weight:700;letter-spacing:10px;color:#1d4ed8;padding-left:10px">{$code}</div>
+          <div style="margin-top:6px;font-size:12px;line-height:16px;color:#64748b">Berlaku {$ttl} menit</div>
+        </td></tr>
+      </table>
+      <p style="margin:0 0 12px;font-size:13px;line-height:20px;color:#475569"><b style="color:#0f172a">Jangan berikan kode ini kepada siapa pun</b>, termasuk yang mengaku dari Fiveora.</p>
+      <p style="margin:0;font-size:12px;line-height:18px;color:#94a3b8">Bila Anda tidak merasa mendaftar di Fiveora POS, abaikan email ini. Akun tidak akan aktif tanpa kode di atas.</p>
     </td></tr>
-    <tr><td align="center" style="padding:24px 28px">
-      <table role="presentation" cellpadding="0" cellspacing="0"><tr>{$digits}</tr></table>
-    </td></tr>
-    <tr><td style="padding:0 28px 28px">
-      <p style="margin:0 0 12px;font-size:13px;line-height:20px;color:#64748b">Kode berlaku <b>{$ttl} menit</b>. Jangan berikan kode ini kepada siapa pun, termasuk yang mengaku dari Fiveora.</p>
-      <p style="margin:0;font-size:12px;line-height:18px;color:#94a3b8">Bila Anda tidak merasa mendaftar di Fiveora POS, abaikan email ini.</p>
+    <tr><td align="center" style="padding:16px 12px 0;font-size:11px;line-height:16px;color:#94a3b8">
+      Email otomatis dari Fiveora POS, mohon tidak membalas email ini.<br>&copy; {$year} Fiveora
     </td></tr>
   </table>
 </td></tr>
 </table>
-</body></html>
+</body>
+</html>
 HTML;
 }
